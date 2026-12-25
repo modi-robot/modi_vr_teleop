@@ -43,7 +43,7 @@
 | MODI System | `modi_sdk` | 通过 SDK 查询模型和关节限位 | `ServoLine` 世界系末端位姿 |
 | ROS 2 遥操作控制器 | `ros2_control_interface` | 控制器包提供的型号配置文件 | `Target` 握持相对位姿 |
 
-逆运动学、关节控制和制动由各自的机器人控制器执行。
+逆运动学、关节控制和制动由各自的机器人控制器执行。各部分所在目录见[两条控制链路](docs/使用指南.md#control-paths)。
 
 <a id="structure"></a>
 ## 项目结构
@@ -64,7 +64,9 @@ modi_vr_teleop/
 <a id="install"></a>
 ## 安装编译
 
-**先准备公共环境，再选择 [MODI SDK](#sdk) 或 [ros2_control](#ros2-control) 其中一条路径。** 如需在同一份安装中切换驱动，见[双驱动构建](docs/使用指南.md#both)。
+**用 CoArm7 运行双臂仿真时，请从 [CoArm7 VR 仿真指南](https://github.com/modi-robot/modi_coarm7_ros2/blob/main/docs/VR_FAKE.md) 开始。** 指南包含两个仓库的克隆命令、依赖安装、联合编译和头显连接。
+
+下文适用于单独体验手柄输入，或通过 [MODI SDK](#sdk) 连接已运行的 MODI System。如需在同一份安装中切换驱动，见[双驱动构建](docs/使用指南.md#both)。
 
 ### 公共环境
 
@@ -101,7 +103,7 @@ source install/setup.bash
 
 首次编译自动下载对应架构的 [MODI SDK v0.0.11](https://github.com/modi-robot/modi_sdk/releases/tag/v0.0.11) 并校验 SHA-256。下载超时时可手动解压该版本，在上面 `-DCMAKE_BUILD_TYPE=Release` 后加上 `-DMODI_SDK_ROOT=/绝对路径/解压目录`，该目录应直接包含 `manifest.json`。
 
-先启动匹配的 MODI System，建议使用仿真环境。节点需要从系统读取模型和限位，成功后才会显示[头显连接地址](#connect)。
+请在配套机器人或仿真环境中启动兼容的 MODI System。SDK 发布包提供客户端库。VR 节点从运行中的系统读取模型和限位，成功后才会显示[头显连接地址](#connect)。
 
 ```bash
 ros2 run modi_vr_teleop run_modi_vr_teleop.sh
@@ -131,12 +133,12 @@ source install/setup.bash
 ros2 run modi_vr_teleop demo_ros2.py
 ```
 
-**接入机械臂**需要另行提供支持 `Target.POSE_V1` 的遥操作控制器和[型号配置](docs/使用指南.md#profile)。本仓库不含逆解、关节驱动或机器人启动器。仅安装 MoveIt 和通用 ros2_control 无法执行遥操作。先用配套的 [Fake Hardware 验证](docs/使用指南.md#build)，再由机器人启动器管理真机运行。
+接入其他机械臂需要支持 `Target.POSE_V1` 的控制器和[型号配置](docs/使用指南.md#profile)。
 
 <a id="connect"></a>
 ## 连接头显
 
-若机器人启动器已包含 VR 节点，直接使用它打印的地址，无需重复启动。修改源码中的配置后，请重新编译并加载 `install/setup.bash`。旧版配置见[迁移说明](docs/使用指南.md#migration)。
+若机器人启动器已包含 VR 节点，直接使用它打印的地址，无需重复启动。修改源码中的配置后，请重新编译并加载 `install/setup.bash`。两种驱动的参数见[首次配置](docs/使用指南.md#configuration)。
 
 让头显与运行节点的主机接入可互访的可信局域网。在 **Quest 浏览器** 打开终端显示的 HTTPS 地址，核对证书指纹并输入 8 位配对码。松开两侧握键和摇杆，点击 **Start Teleop**。
 
