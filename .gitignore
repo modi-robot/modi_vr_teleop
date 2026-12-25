@@ -1,0 +1,14 @@
+/build/
+/install/
+/log/
+/certs/
+*.pem
+/MUJOCO_LOG.TXT
+.DS_Store
+*.key
+__pycache__/
+*.py[cod]
+/recordings/
+/modi_vr_records/
+/config/*.local.yaml
+/.venv/

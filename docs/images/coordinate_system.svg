@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1020 336" width="1020" height="336" role="img" aria-labelledby="title">
+<title id="title">握持时的坐标对齐</title>
+<defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path fill="#196e79" d="M0 0 L6 3.5 L0 7Z"/></marker></defs>
+<rect width="1020" height="336" rx="16" fill="#f7fafc"/>
+<g font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+<text x="35" y="44" text-anchor="start" font-size="24" font-weight="700" fill="#10334a">03   /   握持时的坐标对齐</text><text x="984" y="44" text-anchor="end" font-size="15" font-weight="700" fill="#08776d">MODI   ·   VR TELEOP</text>
+<rect x="38" y="75" width="365" height="227" rx="12" fill="#e7f2f5"/>
+<rect x="617" y="75" width="365" height="227" rx="12" fill="#e7f2f5"/>
+<text x="221" y="109" text-anchor="middle" font-size="20" font-weight="700" fill="#184960">WebXR · 头显偏航已补偿</text>
+<text x="799" y="109" text-anchor="middle" font-size="20" font-weight="700" fill="#184960">机器人世界坐标系</text>
+<path d="M220 224V147" stroke="#196e79" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+<path d="M220 224h104" stroke="#196e79" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+<path d="M220 224l-83 41" stroke="#196e79" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+<circle cx="220" cy="224" r="5" fill="#184960" stroke="none" stroke-width="2"/>
+<text x="261" y="152" text-anchor="middle" font-size="19" font-weight="500" fill="#173451">+Y 上</text>
+<text x="324" y="253" text-anchor="middle" font-size="19" font-weight="500" fill="#173451">+X 右</text>
+<text x="128" y="289" text-anchor="middle" font-size="19" font-weight="500" fill="#173451">+Z 后</text>
+<path d="M796 224V147" stroke="#196e79" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+<path d="M796 224h104" stroke="#196e79" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+<path d="M796 224l-83 41" stroke="#196e79" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+<circle cx="796" cy="224" r="5" fill="#184960" stroke="none" stroke-width="2"/>
+<text x="837" y="152" text-anchor="middle" font-size="19" font-weight="500" fill="#173451">+Z 上</text>
+<text x="900" y="253" text-anchor="middle" font-size="19" font-weight="500" fill="#173451">−Y 右</text>
+<text x="704" y="289" text-anchor="middle" font-size="19" font-weight="500" fill="#173451">−X 后</text>
+<path d="M430 195H589" stroke="#196e79" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+<text x="510" y="168" text-anchor="middle" font-size="18" font-weight="600" fill="#327380">轴向映射</text>
+<text x="510" y="235" text-anchor="middle" font-size="19" font-weight="500" fill="#327380">−Z → +X</text>
+</g>
+</svg>

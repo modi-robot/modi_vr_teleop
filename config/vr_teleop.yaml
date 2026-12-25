@@ -1,0 +1,51 @@
+modi_vr_teleop:
+  ros__parameters:
+    communication:
+      host: "127.0.0.1"
+      port: 8443
+      timeout_ms: 100  # Quest 3 手柄输入超时，单位为毫秒
+    control:
+      frequency_hz: 200.0  # 控制、ServoLine 发布及 SDK 反馈共用
+      interpolation_delay_ms: 12  # 仅 SDK，按本机接收时间插值，0 到 15 ms
+      filter:
+        min_cutoff_hz: 5.0  # 静止截止频率，0 关闭滤波
+        position_beta: 80.0  # Hz / (m/s)
+        rotation_beta: 8.0  # Hz / (rad/s)
+        derivative_cutoff_hz: 5.0
+      position_scale: 1.0
+      rotation_scale: 1.0
+      precision_scale: 0.25
+    robot:
+      # modi_sdk 读取 MODI System 描述，ros2_control_interface 读取下方型号文件。
+      driver: "modi_sdk"
+      ros2:
+        # 仅供 ROS 2 驱动单独启动时使用。整套启动器会传入当次型号文件。
+        # modi_sdk 不读取此项，也不需要本地指定 model。
+        profile: "package://coarm7_vr_controller/config/teleop.yaml"
+        feedback_timeout_ms: 50
+        enable_gripper: false
+        gripper:
+          mode: "position"
+      # 以下为 MODI SDK 模式参数。请按控制器上的配置填写。
+      robot_id: "none"  # 使用 SDK 时先填写自己的机器人 ID
+      domain_id: 0
+      enable_gripper: false
+      gripper:
+        frequency_hz: 20.0  # 双臂共用，停止优先，不等待本周期
+        mode: "force"  # position 按开度跟随，force 按扳机阈值夹取
+        position:
+          min_opening_percent: 1
+          max_opening_percent: 100
+          speed_percent: 0  # 与 force_raw 同为 0 沿用设备参数，否则填 1~100
+          force_raw: 0      # 开度模式力度寄存器原始值 100~1000
+        force:
+          speed_percent: 80          # 夹取速度 1~100
+          force_gf: 200              # 夹取力阈值 50~1000 gf
+          release_speed_percent: 100  # 张开速度 1~100
+          continuous: true          # 是否使用设备连续夹取命令
+          press_threshold: 0.5       # 扳机达到此值夹取
+          release_threshold: 0.2     # 扳机回到此值张开
+      feedback_timeout_ms: 200  # 机器人状态反馈超时，单位为毫秒
+      home:
+        left_deg: [0.0, -30.0, 0.0, -90.0, 0.0, 30.0, 0.0]
+        right_deg: [0.0, 30.0, 0.0, 90.0, 0.0, -30.0, 0.0]

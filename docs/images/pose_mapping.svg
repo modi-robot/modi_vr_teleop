@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1020 325" width="1020" height="325" role="img" aria-labelledby="title">
+<title id="title">位置超前量与反向响应</title>
+<defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path fill="#196e79" d="M0 0 L6 3.5 L0 7Z"/></marker></defs>
+<rect width="1020" height="325" rx="16" fill="#f7fafc"/>
+<g font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+<text x="35" y="44" text-anchor="start" font-size="24" font-weight="700" fill="#10334a">05   /   位置超前量与反向响应</text><text x="984" y="44" text-anchor="end" font-size="15" font-weight="700" fill="#08776d">MODI   ·   VR TELEOP</text>
+<rect x="35" y="73" width="948" height="222" rx="12" fill="#e7f2f5"/>
+<path d="M120 178H906" stroke="#a3bac3" stroke-width="3" fill="none"/>
+<path d="M159 121H591" stroke="#196e79" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+<path d="M591 121H159" stroke="#196e79" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+<text x="375" y="110" text-anchor="middle" font-size="18" font-weight="700" fill="#196e79">最多 90 mm</text>
+<circle cx="159" cy="178" r="10" fill="#164b61" stroke="none" stroke-width="2"/>
+<text x="159" y="208" text-anchor="middle" font-size="19" font-weight="500" fill="#173451">实测末端</text>
+<circle cx="591" cy="178" r="10" fill="#138873" stroke="none" stroke-width="2"/>
+<text x="591" y="208" text-anchor="middle" font-size="19" font-weight="500" fill="#173451">裁剪后目标</text>
+<circle cx="841" cy="178" r="10" fill="#df7335" stroke="none" stroke-width="2"/>
+<text x="841" y="208" text-anchor="middle" font-size="19" font-weight="500" fill="#173451">原始目标</text>
+<path d="M591 239H470" stroke="#196e79" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+<text x="529" y="270" text-anchor="middle" font-size="17" font-weight="500" fill="#184960">手柄回退 10 mm，目标立即回退 10 mm</text>
+<path d="M610 150H833" stroke="#d89459" stroke-width="3" fill="none" stroke-dasharray="7 6"/>
+<text x="722" y="136" text-anchor="middle" font-size="16" font-weight="500" fill="#8e4e1c">丢弃超出部分</text>
+</g>
+</svg>

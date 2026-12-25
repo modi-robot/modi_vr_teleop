@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1020 322" width="1020" height="322" role="img" aria-labelledby="title">
+<title id="title">手腕旋转中心标定</title>
+<defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path fill="#196e79" d="M0 0 L6 3.5 L0 7Z"/></marker></defs>
+<rect width="1020" height="322" rx="16" fill="#f7fafc"/>
+<g font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+<text x="35" y="44" text-anchor="start" font-size="24" font-weight="700" fill="#10334a">04   /   手腕旋转中心标定</text><text x="984" y="44" text-anchor="end" font-size="15" font-weight="700" fill="#08776d">MODI   ·   VR TELEOP</text>
+<rect x="34" y="71" width="460" height="221" rx="12" fill="#e7f2f5"/>
+<path d="M149 150L271 221" stroke="#388781" stroke-width="3" fill="none" stroke-dasharray="7 6"/>
+<circle cx="149" cy="150" r="9" fill="#de7336" stroke="none" stroke-width="2"/>
+<path d="M249 116L271 221" stroke="#388781" stroke-width="3" fill="none" stroke-dasharray="7 6"/>
+<circle cx="249" cy="116" r="9" fill="#de7336" stroke="none" stroke-width="2"/>
+<path d="M376 143L271 221" stroke="#388781" stroke-width="3" fill="none" stroke-dasharray="7 6"/>
+<circle cx="376" cy="143" r="9" fill="#de7336" stroke="none" stroke-width="2"/>
+<path d="M422 231L271 221" stroke="#388781" stroke-width="3" fill="none" stroke-dasharray="7 6"/>
+<circle cx="422" cy="231" r="9" fill="#de7336" stroke="none" stroke-width="2"/>
+<circle cx="271" cy="221" r="10" fill="#164b61" stroke="none" stroke-width="2"/>
+<text x="271" y="268" text-anchor="middle" font-size="17" font-weight="500" fill="#164b61">保持手腕位置，向多个方向旋转手柄</text>
+<circle cx="553" cy="110" r="8" fill="#de7336" stroke="none" stroke-width="2"/>
+<text x="578" y="117" text-anchor="start" font-size="19" font-weight="500" fill="#173451">每帧测得的手柄原点 p</text>
+<circle cx="553" cy="160" r="8" fill="#164b61" stroke="none" stroke-width="2"/>
+<text x="578" y="167" text-anchor="start" font-size="19" font-weight="500" fill="#173451">固定手腕中心 c</text>
+<text x="549" y="224" text-anchor="start" font-size="27" font-weight="700" fill="#196e79">p + R d ≈ c</text>
+<text x="549" y="267" text-anchor="start" font-size="17" font-weight="500" fill="#32546a">双手分别求解并保存局部偏移 d</text>
+</g>
+</svg>

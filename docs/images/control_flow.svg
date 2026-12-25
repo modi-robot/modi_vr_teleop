@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1020 324" width="1020" height="324" role="img" aria-labelledby="title">
+<title id="title">一次握持的状态变化</title>
+<defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path fill="#196e79" d="M0 0 L6 3.5 L0 7Z"/></marker></defs>
+<rect width="1020" height="324" rx="16" fill="#f7fafc"/>
+<g font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+<text x="35" y="44" text-anchor="start" font-size="24" font-weight="700" fill="#10334a">02   /   一次握持的状态变化</text><text x="984" y="44" text-anchor="end" font-size="15" font-weight="700" fill="#08776d">MODI   ·   VR TELEOP</text>
+<rect x="33" y="85" width="189" height="82" rx="12" fill="#e5eff5"/>
+<text x="127.5" y="118" text-anchor="middle" font-size="20" font-weight="700" fill="#15364a">等待有效松手</text>
+<text x="127.5" y="146" text-anchor="middle" font-size="16" font-weight="500" fill="#3d6177">反馈正常且空闲</text>
+<rect x="285" y="85" width="185" height="82" rx="12" fill="#e5eff5"/>
+<text x="377.5" y="118" text-anchor="middle" font-size="20" font-weight="700" fill="#15364a">按下侧握键</text>
+<text x="377.5" y="146" text-anchor="middle" font-size="16" font-weight="500" fill="#3d6177">锁定坐标和基准</text>
+<rect x="532" y="85" width="200" height="82" rx="12" fill="#164b61"/>
+<text x="632" y="118" text-anchor="middle" font-size="20" font-weight="700" fill="white">累积位姿增量</text>
+<text x="632" y="146" text-anchor="middle" font-size="16" font-weight="500" fill="#b8f5e3">更新握持相对位姿</text>
+<rect x="794" y="85" width="191" height="82" rx="12" fill="#e5eff5"/>
+<text x="889.5" y="118" text-anchor="middle" font-size="20" font-weight="700" fill="#15364a">按驱动发送</text>
+<text x="889.5" y="146" text-anchor="middle" font-size="16" font-weight="500" fill="#3d6177">ServoLine / Target</text>
+<path d="M222 126H280" stroke="#196e79" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+<path d="M470 126H527" stroke="#196e79" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+<path d="M732 126H789" stroke="#196e79" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+<path d="M889 167V211H633V172" stroke="#196e79" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+<text x="762" y="201" text-anchor="middle" font-size="15" font-weight="500" fill="#327380">按反馈更新状态与提示</text>
+<rect x="255" y="243" width="590" height="50" rx="12" fill="#fcefdc"/>
+<text x="550" y="275" text-anchor="middle" font-size="17" font-weight="600" fill="#854512">松手、掉线、反馈过期或系统故障时，停止本次运动</text>
+<path d="M560 167V239" stroke="#196e79" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+<path d="M255 268H128V172" stroke="#196e79" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+</g>
+</svg>

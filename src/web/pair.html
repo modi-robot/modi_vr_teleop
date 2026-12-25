@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>连接头显 · MODI VR Teleop</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; padding: 24px; display: grid; place-items: center;
+      background: #0f1115; color: #e6e8ec; font: 18px/1.55 system-ui,sans-serif; }
+    main { width: min(100%, 460px); }
+    small { color: #83b3ff; letter-spacing: .14em; font-weight: 700; }
+    h1 { margin: 12px 0; font-size: 32px; }
+    p { margin: 0 0 24px; color: #b4bdcb; }
+    input,button { width: 100%; padding: 16px; border-radius: 14px; border: 1px solid #46536a;
+      color: white; background: #181b22; font: inherit; }
+    input { font-size: 30px; letter-spacing: .35em; text-align: center; }
+    button { background: #2468cf; font-weight: 700; cursor: pointer; border: none; }
+    button:hover,button:focus-visible { background: #347be4; }
+    [role=alert] { margin: 8px 0; min-height: 28px; color: #ffad90; }
+    footer { margin-top: 18px; color: #a1acbf; font-size: 15px; }
+  </style>
+</head>
+<body>
+  <main>
+    <small>MODI / VR TELEOP</small>
+    <h1>连接这台头显</h1>
+    <p>输入电脑启动终端显示的 8 位配对码。</p>
+    <form method="post" action="/pair">
+      <input name="pin" aria-label="配对码" type="password" inputmode="numeric"
+             autocomplete="one-time-code" pattern="[0-9]{8}" maxlength="8" required>
+      <div role="alert"><!-- error --></div>
+      <button type="submit">配对并继续</button>
+    </form>
+    <footer>仅在可信网络中配对。浏览器将保留凭据 30 天，配对后仍需手动启动遥操作。</footer>
+  </main>
+</body>
+</html>

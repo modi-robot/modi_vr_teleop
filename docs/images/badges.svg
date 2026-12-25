@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="667" height="22" viewBox="0 0 667 22" role="img" aria-label="MODI VR Teleop 0.1.0 | Linux | x86_64 and ARM64 | ROS 2 Humble | Quest 3 | 200 Hz">
+<g font-family="Verdana, Arial, sans-serif" font-size="11" text-anchor="middle" fill="#fff">
+  <g transform="translate(0 0)">
+    <rect width="97" height="22" rx="3" fill="#50565d"/>
+    <path d="M50 0h44q3 0 3 3v16q0 3-3 3h-44Z" fill="#287dd0"/>
+    <text x="25" y="15">Version</text><text x="73.5" y="15">v0.1.0</text>
+  </g>
+  <g transform="translate(103 0)">
+    <rect width="96" height="22" rx="3" fill="#50565d"/>
+    <path d="M55 0h38q3 0 3 3v16q0 3-3 3h-38Z" fill="#f8c632"/>
+    <text x="27.5" y="15">Platform</text><text x="75.5" y="15" fill="#161b22">Linux</text>
+  </g>
+  <g transform="translate(205 0)">
+    <rect width="136" height="22" rx="3" fill="#50565d"/>
+    <path d="M36 0h97q3 0 3 3v16q0 3-3 3h-97Z" fill="#596ab7"/>
+    <text x="18" y="15">Arch</text><text x="86" y="15">x86_64 | ARM64</text>
+  </g>
+  <g transform="translate(347 0)">
+    <rect width="102" height="22" rx="3" fill="#50565d"/>
+    <path d="M44 0h55q3 0 3 3v16q0 3-3 3h-55Z" fill="#243b55"/>
+    <text x="22" y="15">ROS 2</text><text x="73" y="15">Humble</text>
+  </g>
+  <g transform="translate(455 0)">
+    <rect width="107" height="22" rx="3" fill="#50565d"/>
+    <path d="M51 0h53q3 0 3 3v16q0 3-3 3h-53Z" fill="#007ec6"/>
+    <text x="25.5" y="15">WebXR</text><text x="79" y="15">Quest 3</text>
+  </g>
+  <g transform="translate(568 0)">
+    <rect width="99" height="22" rx="3" fill="#50565d"/>
+    <path d="M51 0h45q3 0 3 3v16q0 3-3 3h-45Z" fill="#248345"/>
+    <text x="25.5" y="15">Control</text><text x="75" y="15">200 Hz</text>
+  </g>
+</g>
+</svg>

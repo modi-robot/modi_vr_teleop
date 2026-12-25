@@ -1,0 +1,18 @@
+# Isolated loopback profile for demo_ros2.py. No real endpoints or robot model.
+model: demo
+frame: demo_base
+frequency_hz: 200
+controller_manager: /modi_vr_demo/controller_manager
+fake:
+  hardware: DemoOnly
+  target: /modi_vr_demo/target
+  state: /modi_vr_demo/state
+arms:
+  - hand: left
+    name: left_arm
+    joints: [demo_left]
+    tcp: {fake: left_tip}
+  - hand: right
+    name: right_arm
+    joints: [demo_right]
+    tcp: {fake: right_tip}

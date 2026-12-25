@@ -1,0 +1,38 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>modi_vr_teleop</name>
+  <version>0.1.0</version>
+  <description>Quest 3 WebXR teleoperation with MODI SDK or ros2_control</description>
+  <maintainer email="modi@example.com">Modi</maintainer>
+  <license file="LICENSE">Apache-2.0</license>
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <depend>rclcpp</depend>
+  <depend>ament_index_cpp</depend>
+  <depend>geometry_msgs</depend>
+  <depend>sensor_msgs</depend>
+  <depend>diagnostic_msgs</depend>
+  <depend condition="$MODI_VR_DRIVER == 'modi_sdk' or $MODI_VR_DRIVER == 'both'">modi_sdk</depend>
+  <depend condition="$MODI_VR_DRIVER != 'modi_sdk'">vr_teleop_msgs</depend>
+  <depend condition="$MODI_VR_DRIVER != 'modi_sdk'">rclcpp_action</depend>
+  <depend condition="$MODI_VR_DRIVER != 'modi_sdk'">control_msgs</depend>
+  <depend condition="$MODI_VR_DRIVER != 'modi_sdk'">controller_manager_msgs</depend>
+  <depend condition="$MODI_VR_DRIVER != 'modi_sdk'">yaml-cpp</depend>
+  <build_depend>python3</build_depend>
+  <build_depend>curl</build_depend>
+  <depend>eigen</depend>
+  <depend>libboost-system-dev</depend>
+  <depend>libjsoncpp-dev</depend>
+  <depend>openssl</depend>
+  <exec_depend>python3</exec_depend>
+  <exec_depend>rclpy</exec_depend>
+  <exec_depend>iproute2</exec_depend>
+  <exec_depend>util-linux</exec_depend>
+  <exec_depend>ros2run</exec_depend>
+  <exec_depend>ros2pkg</exec_depend>
+  <exec_depend condition="$MODI_VR_DRIVER != 'modi_sdk'">ament_index_python</exec_depend>
+  <exec_depend condition="$MODI_VR_DRIVER != 'modi_sdk'">python3-yaml</exec_depend>
+  <!-- adb is optional for USB / wireless ADB. The default transport is HTTPS. -->
+  <exec_depend>curl</exec_depend>
+  <test_depend>ament_cmake_gtest</test_depend>
+  <export><build_type>ament_cmake</build_type></export>
+</package>

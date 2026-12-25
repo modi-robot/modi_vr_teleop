@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<!-- 改编自 vr-teleop-kit 的 index.html。modi_vr_teleop 贡献者调整了启动界面并移除了摄像头设置。 -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>MODI VR Teleop</title>
+  <style>
+    :root {
+      --bg: #0f1115; --surface: #181b22; --surface-2: #20242d;
+      --text: #e6e8ec; --muted: #8b919e; --border: #2a2e38;
+      --accent: #4f8cff; --accent-hi: #6ba0ff;
+      --ok: #3fb950; --warn: #d29922; --err: #f85149;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; background: var(--bg); color: var(--text); }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      line-height: 1.5; min-height: 100vh;
+      display: flex; align-items: stretch;
+    }
+
+    /* ---------- Launcher (left, flex-grow) ---------- */
+    .launcher {
+      flex: 1; min-width: 0;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      padding: 2rem; gap: 1.25rem; text-align: center;
+    }
+    .status-strip {
+      display: flex; gap: 0.5rem; flex-wrap: wrap; justify-content: center;
+    }
+    .pill {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0.3rem 0.8rem; border-radius: 999px;
+      background: var(--surface-2); font-size: 0.85rem; color: var(--muted);
+    }
+    .pill::before {
+      content: ""; width: 8px; height: 8px; border-radius: 50%;
+      background: var(--muted); flex: none;
+    }
+    .pill.ok::before   { background: var(--ok);  box-shadow: 0 0 0 3px rgba(63,185,80,0.15); }
+    .pill.warn::before { background: var(--warn); }
+    .pill.err::before  { background: var(--err); }
+    h1 { margin: 0; font-size: 2rem; font-weight: 600; letter-spacing: -0.02em; }
+    .sub { margin: 0; color: var(--muted); font-size: 0.95rem; }
+
+    button { font: inherit; cursor: pointer; transition: background 0.15s, color 0.15s, opacity 0.15s, transform 0.05s; }
+    button:active:not(:disabled) { transform: translateY(1px); }
+    button:disabled { opacity: 0.4; cursor: not-allowed; }
+    .cta {
+      width: min(26rem, 90%);
+      padding: 1.6rem 2rem; margin-top: 0.5rem;
+      font-size: 1.6rem; font-weight: 600;
+      background: var(--accent); color: white; border: none;
+      border-radius: 16px; letter-spacing: 0.01em;
+    }
+    .cta:hover:not(:disabled) { background: var(--accent-hi); }
+    .links { display: flex; gap: 0.4rem; margin-top: 0.5rem; }
+    .link {
+      background: transparent; border: none; color: var(--muted);
+      font-size: 0.95rem; padding: 0.5rem 0.85rem; border-radius: 8px;
+    }
+    .link:hover:not(:disabled) { color: var(--text); background: var(--surface-2); }
+    .link.active { color: var(--text); background: var(--surface-2); }
+
+    /* ---------- Debug rail (right, hidden by default) ---------- */
+    .debug-rail {
+      display: none;
+      width: 26rem; max-width: 45vw;
+      background: var(--surface); border-left: 1px solid var(--border);
+      padding: 1.25rem 1.25rem 1rem;
+      flex-direction: column; gap: 0.75rem;
+      overflow: hidden;  /* log scrolls inside */
+    }
+    body.show-debug .debug-rail { display: flex; }
+    .rail-head {
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 1rem; font-weight: 600;
+    }
+    .icon-btn {
+      background: transparent; border: none; color: var(--muted);
+      font-size: 1.4rem; line-height: 1; padding: 0.15rem 0.55rem;
+      border-radius: 8px;
+    }
+    .icon-btn:hover { color: var(--text); background: var(--surface-2); }
+    label.toggle {
+      display: flex; align-items: center; gap: 0.6rem;
+      padding: 0.25rem 0; color: var(--text); font-size: 0.9rem; cursor: pointer;
+    }
+    label.toggle input { accent-color: var(--accent); width: 1rem; height: 1rem; }
+    .stats {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 0.4rem;
+      font-size: 0.82rem; color: var(--muted);
+    }
+    .stats > div { padding: 0.45rem 0.6rem; background: var(--surface-2); border-radius: 8px; }
+    .stats .tracking { grid-column: 1 / -1; }
+    .stats span { color: var(--text); font-variant-numeric: tabular-nums; }
+    #log {
+      flex: 1; min-height: 8rem;
+      background: #0b0d12; border: 1px solid var(--border);
+      border-radius: 8px; padding: 0.55rem 0.7rem;
+      font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 0.75rem;
+      overflow-y: auto;
+    }
+    #log div { white-space: pre-wrap; color: var(--muted); padding: 1px 0; }
+
+    /* ---------- Calibration modal (overlay) ---------- */
+    .modal {
+      display: none; position: fixed; inset: 0; z-index: 10;
+      background: rgba(0,0,0,0.55); backdrop-filter: blur(2px);
+      align-items: center; justify-content: center; padding: 1rem;
+    }
+    body.show-recalib #recalib-modal { display: flex; }
+    .modal-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px; padding: 1.25rem 1.5rem;
+      width: 100%; max-width: 32rem;
+      display: flex; flex-direction: column;
+      max-height: 90vh; overflow-y: auto;
+    }
+    .modal-head {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 0.65rem; flex: none;
+    }
+    .modal-head h2 { margin: 0; font-size: 1.15rem; font-weight: 600; }
+    .help {
+      padding: 0.85rem 1rem; background: var(--surface-2); border-radius: 10px;
+      font-size: 1rem; color: #c1c9d6;
+    }
+    .help p { margin: 0 0 0.45rem; }
+    .help ol { margin: 0; padding-left: 1.2rem; }
+    .help li { margin: 0.45rem 0; }
+    .help b { color: var(--text); }
+    .btn { padding: 0.7rem 0.95rem; font-size: 0.95rem; font-weight: 500; border-radius: 10px; border: 1px solid transparent; }
+    .btn-accent { background: rgba(79,140,255, 0.15); border-color: rgba(79,140,255, 0.4); color: var(--accent-hi); }
+    .btn-accent:hover:not(:disabled) { background: rgba(79,140,255, 0.25); }
+    .btn-danger { background: rgba(248, 81, 73, 0.08); border-color: rgba(248, 81, 73, 0.32); color: #ff958e; }
+    .btn-danger:hover:not(:disabled) { background: rgba(248, 81, 73, 0.16); }
+    .btn-row { display: flex; gap: 0.5rem; margin-top: 0.85rem; }
+    .btn-row .btn { flex: 1; }
+    .calib-state { margin: 0.85rem 0 0; font-size: 0.85rem; color: var(--muted); }
+    .calib-state.ok, .calib-result.ok { color: #79df9e; }
+    .calib-result { color: #ffca71; max-width: 30rem; margin: 0; }
+    .calib-result:empty { display: none; }
+
+    #xr-canvas { display: none; }
+
+  </style>
+</head>
+<body>
+  <main class="launcher">
+    <div class="status-strip">
+      <span class="pill" id="conn-pill">connecting…</span>
+      <span class="pill" id="calib-pill" lang="zh-CN">读取标定中…</span>
+    </div>
+    <h1>MODI VR Teleop</h1>
+    <p class="sub">Quest 3 · ServoLine</p>
+    <p class="calib-result" id="real-mode" lang="zh-CN" role="status"></p>
+    <p class="calib-result" id="calib-result" lang="zh-CN" role="status"></p>
+    <button id="enter-vr" class="cta" disabled>Start Teleop</button>
+    <div class="links">
+      <button class="link" id="recalib-link" lang="zh-CN">手腕标定</button>
+      <button class="link" id="debug-link">Debug</button>
+    </div>
+  </main>
+
+  <aside class="debug-rail" id="debug-rail" aria-label="Debug panel">
+    <div class="rail-head">
+      <span>Debug</span>
+      <button class="icon-btn" id="debug-close" aria-label="Close debug">×</button>
+    </div>
+    <label class="toggle">
+      <input type="checkbox" id="show-axes-toggle">
+      Show readout-point markers in VR
+    </label>
+    <div class="stats">
+      <div>WS · <span id="ws-state">—</span></div>
+      <div>Clutch · <span id="clutch-state">idle</span></div>
+      <div>RTT · <span id="rtt">—</span> ms</div>
+      <div><span id="recv">0</span> in / <span id="sent">0</span> out</div>
+      <div>手柄输入 · <span id="input-hz">—</span> Hz</div>
+      <div>伺服写入 · <span id="servo-hz">—</span> Hz</div>
+      <div>输入抖动 · <span id="input-jitter">—</span> ms</div>
+      <div>输出抖动 · <span id="servo-jitter">—</span> ms</div>
+      <div>输入年龄 · <span id="input-age">—</span> ms</div>
+      <div>写入时帧龄 · <span id="servo-age">—</span> ms</div>
+      <div class="tracking" hidden>左手 · <span id="left-tracking"></span></div>
+      <div class="tracking" hidden>右手 · <span id="right-tracking"></span></div>
+    </div>
+    <div id="log"></div>
+  </aside>
+
+  <div class="modal" id="recalib-modal" lang="zh-CN" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="recalib-title">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="recalib-title">手腕标定</h2>
+        <button class="icon-btn" id="recalib-close" aria-label="关闭">×</button>
+      </div>
+      <div class="help">
+        <p>左右手一起标定，减少转腕时机械臂的额外平移。标定期间不会发送遥操作指令。</p>
+        <ol>
+          <li>点击<b>开始标定</b>。在头显前拿稳两个手柄，用中指同时按住<b>两侧握键 1 秒</b>。</li>
+          <li>双手<b>先上下转腕，再左右转腕</b>，手腕中心尽量不动。<span id="calib-timing"></span></li>
+          <li>长振后查看两手结果。按<b>右 A 返回</b>或<b>左 X 重试</b>。准备或采集时按<b>右 B 取消</b>。</li>
+        </ol>
+      </div>
+      <div class="btn-row">
+        <button id="calibrate" class="btn btn-accent" disabled>开始标定</button>
+        <button id="clear-calib" class="btn btn-danger">恢复默认值</button>
+      </div>
+      <p class="calib-state" id="calib-state" role="status"></p>
+    </div>
+  </div>
+
+  <canvas id="xr-canvas"></canvas>
+
+  <!-- bump v= to force the Quest browser to refetch the JS after a change -->
+  <script src="/static/client.js?v=43"></script>
+</body>
+</html>
